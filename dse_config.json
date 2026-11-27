@@ -1,0 +1,46 @@
+
+{
+    "designs": [
+        "input/example.dfg",
+        "input/example_div.dfg"
+    ],
+    "data_width": 16,
+    "configurations": [
+        {
+            "name": "Config_A_Minimum",
+            "resources": {
+                "ADD": 1,
+                "SUB": 1,
+                "MUL": 1,
+                "DIV": 1
+            }
+        },
+        {
+            "name": "Config_B_Parallel_Add",
+            "resources": {
+                "ADD": 2,
+                "SUB": 2,
+                "MUL": 1,
+                "DIV": 1
+            }
+        },
+        {
+            "name": "Config_C_Parallel_Multiply",
+            "resources": {
+                "ADD": 2,
+                "SUB": 2,
+                "MUL": 2,
+                "DIV": 1
+            }
+        },
+        {
+            "name": "Config_D_High_Parallelism",
+            "resources": {
+                "ADD": 4,
+                "SUB": 2,
+                "MUL": 2,
+                "DIV": 1
+            }
+        }
+    ]
+}

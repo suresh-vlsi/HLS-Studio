@@ -1,0 +1,23 @@
+digraph G {
+  graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.45", ranksep="0.7", fontname="Arial", labelloc="t", fontsize=20, label="Bound Datapath Architecture"];
+  node [fontname="Arial", fontsize=10, style="rounded,filled", penwidth=1.2];
+  edge [fontname="Arial", fontsize=9, arrowsize=0.7];
+  "a" [shape=ellipse, fillcolor="#f7f7f7"];
+  "b" [shape=ellipse, fillcolor="#f7f7f7"];
+  "c" [shape=ellipse, fillcolor="#f7f7f7"];
+  "R1" [shape=cylinder, fillcolor="#e7efff"];
+  "R2" [shape=cylinder, fillcolor="#e7efff"];
+  "ADD1" [shape=component, fillcolor="#fff0bf"];
+  "MUL1" [shape=component, fillcolor="#fff0bf"];
+  "SUB1" [shape=component, fillcolor="#fff0bf"];
+  "a" -> "ADD1" [label="a"];
+  "b" -> "ADD1" [label="b"];
+  "ADD1" -> "R1" [label="N1 / C1"];
+  "R1" -> "MUL1" [label="x1"];
+  "c" -> "MUL1" [label="c"];
+  "MUL1" -> "R2" [label="N2 / C2"];
+  "R2" -> "SUB1" [label="x2"];
+  "R1" -> "SUB1" [label="x1"];
+  "out_y" [shape=doublecircle, fillcolor="#d9f2f2", label="y"];
+  "SUB1" -> "out_y" [label="N4 / C3"];
+}

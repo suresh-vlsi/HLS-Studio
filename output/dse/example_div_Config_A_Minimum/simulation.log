@@ -1,0 +1,6 @@
+VCD info: dumpfile output/datapath.vcd opened for output.
+======================================
+  HLS DATAPATH TEST: 54 vectors, 0 errors
+  RESULT: PASS
+======================================
+/mnt/c/Users/Lenovo/DieHard_ASSIGN_02/output/dse/example_div_Config_A_Minimum/tb_datapath.sv:137: $finish called at 4856000 (1ps)

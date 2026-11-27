@@ -1,0 +1,11 @@
+digraph G {
+  graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.45", ranksep="0.7", fontname="Arial", labelloc="t", fontsize=20, label="Resource-Constrained Schedule"];
+  node [fontname="Arial", fontsize=10, style="rounded,filled", penwidth=1.2];
+  edge [fontname="Arial", fontsize=9, arrowsize=0.7];
+  "N1" [shape=box, fillcolor="#e7efff", label="N1\nADD\nCycle 1"];
+  "N2" [shape=box, fillcolor="#e7efff", label="N2\nMUL\nCycle 2"];
+  "N4" [shape=box, fillcolor="#e7efff", label="N4\nSUB\nCycle 3"];
+  "N1" -> "N2";
+  "N2" -> "N4";
+  "N1" -> "N4";
+}

@@ -1,0 +1,6 @@
+VCD info: dumpfile output/datapath.vcd opened for output.
+======================================
+  HLS DATAPATH TEST: 51 vectors, 0 errors
+  RESULT: PASS
+======================================
+tb/tb_datapath.sv:109: $finish called at 4586000 (1ps)

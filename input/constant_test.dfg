@@ -1,0 +1,7 @@
+INPUTS: a
+
+NODE: N1 ADD 5 3 x1
+NODE: N2 MUL x1 a x2
+NODE: N3 ADD x2 0 y
+
+OUTPUTS: y

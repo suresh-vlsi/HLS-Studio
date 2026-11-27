@@ -1,0 +1,154 @@
+
+==============================================
+       HLS DESIGN SPACE EXPLORATION
+==============================================
+Designs         : 2
+Configurations  : 4
+Total experiments: 8
+
+=================================================================
+DESIGN        : example
+CONFIGURATION : Config_A_Minimum
+=================================================================
+Running Yosys synthesis...
+Yosys generic cells : 1381
+Sequential cells    : 67
+Combinational cells : 1314
+Latency       : 5 cycles
+Registers     : 3
+Functional units: 2
+RTL simulation: PASS
+
+=================================================================
+DESIGN        : example
+CONFIGURATION : Config_B_Parallel_Add
+=================================================================
+Running Yosys synthesis...
+Yosys generic cells : 1506
+Sequential cells    : 67
+Combinational cells : 1439
+Latency       : 4 cycles
+Registers     : 3
+Functional units: 3
+RTL simulation: PASS
+
+=================================================================
+DESIGN        : example
+CONFIGURATION : Config_C_Parallel_Multiply
+=================================================================
+Running Yosys synthesis...
+Yosys generic cells : 1506
+Sequential cells    : 67
+Combinational cells : 1439
+Latency       : 4 cycles
+Registers     : 3
+Functional units: 3
+RTL simulation: PASS
+
+=================================================================
+DESIGN        : example
+CONFIGURATION : Config_D_High_Parallelism
+=================================================================
+Running Yosys synthesis...
+Yosys generic cells : 1522
+Sequential cells    : 83
+Combinational cells : 1439
+Latency       : 4 cycles
+Registers     : 4
+Functional units: 4
+RTL simulation: PASS
+
+=================================================================
+DESIGN        : example_div
+CONFIGURATION : Config_A_Minimum
+=================================================================
+Running Yosys synthesis...
+Yosys generic cells : 3041
+Sequential cells    : 67
+Combinational cells : 2974
+Latency       : 6 cycles
+Registers     : 2
+Functional units: 4
+RTL simulation: PASS
+
+=================================================================
+DESIGN        : example_div
+CONFIGURATION : Config_B_Parallel_Add
+=================================================================
+Running Yosys synthesis...
+Yosys generic cells : 3041
+Sequential cells    : 67
+Combinational cells : 2974
+Latency       : 6 cycles
+Registers     : 2
+Functional units: 4
+RTL simulation: PASS
+
+=================================================================
+DESIGN        : example_div
+CONFIGURATION : Config_C_Parallel_Multiply
+=================================================================
+Running Yosys synthesis...
+Yosys generic cells : 3041
+Sequential cells    : 67
+Combinational cells : 2974
+Latency       : 6 cycles
+Registers     : 2
+Functional units: 4
+RTL simulation: PASS
+
+=================================================================
+DESIGN        : example_div
+CONFIGURATION : Config_D_High_Parallelism
+=================================================================
+Running Yosys synthesis...
+Yosys generic cells : 3041
+Sequential cells    : 67
+Combinational cells : 2974
+Latency       : 6 cycles
+Registers     : 2
+Functional units: 4
+RTL simulation: PASS
+
+==============================================
+              DSE SUMMARY
+==============================================
+Total experiments : 8
+Passed            : 8
+Failed            : 0
+
+DESIGN                 CONFIGURATION                 LATENCY  REG  FU  STATUS
+example                Config_A_Minimum              5        3    2   PASS
+example                Config_B_Parallel_Add         4        3    3   PASS
+example                Config_C_Parallel_Multiply    4        3    3   PASS
+example                Config_D_High_Parallelism     4        4    4   PASS
+example_div            Config_A_Minimum              6        2    4   PASS
+example_div            Config_B_Parallel_Add         6        2    4   PASS
+example_div            Config_C_Parallel_Multiply    6        2    4   PASS
+example_div            Config_D_High_Parallelism     6        2    4   PASS
+
+Pareto-optimal configurations:
+  example: Config_A_Minimum
+  example: Config_B_Parallel_Add
+  example: Config_C_Parallel_Multiply
+  example_div: Config_A_Minimum
+  example_div: Config_B_Parallel_Add
+  example_div: Config_C_Parallel_Multiply
+  example_div: Config_D_High_Parallelism
+
+YOSYS SYNTHESIS SUMMARY
+------------------------------------------------------------------------------------------
+example           Config_A_Minimum                Cells: 1381    FF: 67    PASS
+example           Config_B_Parallel_Add           Cells: 1506    FF: 67    PASS
+example           Config_C_Parallel_Multiply      Cells: 1506    FF: 67    PASS
+example           Config_D_High_Parallelism       Cells: 1522    FF: 83    PASS
+example_div       Config_A_Minimum                Cells: 3041    FF: 67    PASS
+example_div       Config_B_Parallel_Add           Cells: 3041    FF: 67    PASS
+example_div       Config_C_Parallel_Multiply      Cells: 3041    FF: 67    PASS
+example_div       Config_D_High_Parallelism       Cells: 3041    FF: 67    PASS
+
+Reports:
+/mnt/c/Users/Lenovo/DieHard_ASSIGN_02/output/dse/dse_report.csv
+/mnt/c/Users/Lenovo/DieHard_ASSIGN_02/output/dse/dse_report.json
+
+==============================================

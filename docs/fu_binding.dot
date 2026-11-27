@@ -1,0 +1,14 @@
+digraph G {
+  graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.45", ranksep="0.7", fontname="Arial", labelloc="t", fontsize=20, label="Functional Unit Binding"];
+  node [fontname="Arial", fontsize=10, style="rounded,filled", penwidth=1.2];
+  edge [fontname="Arial", fontsize=9, arrowsize=0.7];
+  "fu_ADD1" [shape=component, fillcolor="#fff0bf", label="ADD1"];
+  "ADD1_N1" [shape=box, fillcolor="#e9f5e9", label="N1\nADD\nCycle 1"];
+  "fu_ADD1" -> "ADD1_N1";
+  "fu_MUL1" [shape=component, fillcolor="#fff0bf", label="MUL1"];
+  "MUL1_N2" [shape=box, fillcolor="#e9f5e9", label="N2\nMUL\nCycle 2"];
+  "fu_MUL1" -> "MUL1_N2";
+  "fu_SUB1" [shape=component, fillcolor="#fff0bf", label="SUB1"];
+  "SUB1_N4" [shape=box, fillcolor="#e9f5e9", label="N4\nSUB\nCycle 3"];
+  "fu_SUB1" -> "SUB1_N4";
+}

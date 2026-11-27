@@ -1,0 +1,21 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Local editor / OS files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Transient simulation executables
+output/sim
+output/sim_*
+output/regression/*_sim
+output/dse/*/simulation
+.venv/
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
+.pytest_cache/

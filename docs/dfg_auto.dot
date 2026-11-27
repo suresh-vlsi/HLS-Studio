@@ -1,0 +1,19 @@
+digraph G {
+  graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.45", ranksep="0.7", fontname="Arial", labelloc="t", fontsize=20, label="Data Flow Graph"];
+  node [fontname="Arial", fontsize=10, style="rounded,filled", penwidth=1.2];
+  edge [fontname="Arial", fontsize=9, arrowsize=0.7];
+  "in_a" [shape=ellipse, fillcolor="#f7f7f7", label="a"];
+  "in_b" [shape=ellipse, fillcolor="#f7f7f7", label="b"];
+  "in_c" [shape=ellipse, fillcolor="#f7f7f7", label="c"];
+  "N1" [shape=box, fillcolor="#cfe8ff", label="N1\nADD\nx1"];
+  "in_a" -> "N1" [label="a"];
+  "in_b" -> "N1" [label="b"];
+  "N2" [shape=box, fillcolor="#d9f2d9", label="N2\nMUL\nx2"];
+  "N1" -> "N2" [label="x1"];
+  "in_c" -> "N2" [label="c"];
+  "N4" [shape=box, fillcolor="#cfe8ff", label="N4\nSUB\ny"];
+  "N2" -> "N4" [label="x2"];
+  "N1" -> "N4" [label="x1"];
+  "out_y" [shape=doublecircle, fillcolor="#d9f2f2", label="y"];
+  "N4" -> "out_y";
+}

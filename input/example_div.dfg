@@ -1,0 +1,8 @@
+# Multi-cycle DIV (latency 3), SUB, and an output that is also consumed
+INPUTS: a,b,c,d
+NODE: N1 DIV a b x1
+NODE: N2 SUB c d x2
+NODE: N3 MUL x1 x2 x3
+NODE: N4 ADD x3 a y
+NODE: N5 SUB y d z
+OUTPUTS: y,z

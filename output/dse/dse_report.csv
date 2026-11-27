@@ -1,0 +1,9 @@
+design,configuration,resources,resource_ADD,resource_SUB,resource_MUL,resource_DIV,latency,registers,functional_units,simulation,yosys_status,yosys_top_module,yosys_cells,yosys_ff_cells,yosys_comb_cells,status,pareto_optimal
+example,Config_A_Minimum,"ADD=1,SUB=1,MUL=1,DIV=1",1,1,1,1,5,3,2,PASS,PASS,generated_datapath,1381,67,1314,PASS,True
+example,Config_B_Parallel_Add,"ADD=2,SUB=2,MUL=1,DIV=1",2,2,1,1,4,3,3,PASS,PASS,generated_datapath,1506,67,1439,PASS,True
+example,Config_C_Parallel_Multiply,"ADD=2,SUB=2,MUL=2,DIV=1",2,2,2,1,4,3,3,PASS,PASS,generated_datapath,1506,67,1439,PASS,True
+example,Config_D_High_Parallelism,"ADD=4,SUB=2,MUL=2,DIV=1",4,2,2,1,4,4,4,PASS,PASS,generated_datapath,1522,83,1439,PASS,False
+example_div,Config_A_Minimum,"ADD=1,SUB=1,MUL=1,DIV=1",1,1,1,1,6,2,4,PASS,PASS,generated_datapath,3041,67,2974,PASS,True
+example_div,Config_B_Parallel_Add,"ADD=2,SUB=2,MUL=1,DIV=1",2,2,1,1,6,2,4,PASS,PASS,generated_datapath,3041,67,2974,PASS,True
+example_div,Config_C_Parallel_Multiply,"ADD=2,SUB=2,MUL=2,DIV=1",2,2,2,1,6,2,4,PASS,PASS,generated_datapath,3041,67,2974,PASS,True
+example_div,Config_D_High_Parallelism,"ADD=4,SUB=2,MUL=2,DIV=1",4,2,2,1,6,2,4,PASS,PASS,generated_datapath,3041,67,2974,PASS,True

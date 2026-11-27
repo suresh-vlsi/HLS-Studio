@@ -1,0 +1,234 @@
+
+========== RESOURCE CONFIGURATION ==========
+MUL     : 2
+ADD     : 2
+SUB     : 2
+DIV     : 1
+============================================
+
+
+========== DFG ==========
+
+Primary Inputs:
+['a', 'b', 'c', 'd']
+
+Operations:
+N1: DIV ['a', 'b'] -> x1
+N2: SUB ['c', 'd'] -> x2
+N3: MUL ['x1', 'x2'] -> x3
+N4: ADD ['x3', 'a'] -> y
+N5: SUB ['y', 'd'] -> z
+
+Primary Outputs:
+['y', 'z']
+=========================
+
+
+========== DEPENDENCY GRAPH ==========
+
+Node: N1
+  Operation    : DIV
+  Inputs       : ['a', 'b']
+  Output       : x1
+  Predecessors : []
+  Successors   : ['N3']
+
+Node: N2
+  Operation    : SUB
+  Inputs       : ['c', 'd']
+  Output       : x2
+  Predecessors : []
+  Successors   : ['N3']
+
+Node: N3
+  Operation    : MUL
+  Inputs       : ['x1', 'x2']
+  Output       : x3
+  Predecessors : ['N1', 'N2']
+  Successors   : ['N4']
+
+Node: N4
+  Operation    : ADD
+  Inputs       : ['x3', 'a']
+  Output       : y
+  Predecessors : ['N3']
+  Successors   : ['N5']
+
+Node: N5
+  Operation    : SUB
+  Inputs       : ['y', 'd']
+  Output       : z
+  Predecessors : ['N4']
+  Successors   : []
+
+======================================
+
+========== TOPOLOGICAL ORDER ==========
+N1 -> N2 -> N3 -> N4 -> N5
+========================================
+
+========== ASAP SCHEDULE ==========
+Cycle 1: N1, N2
+Cycle 4: N3
+Cycle 5: N4
+Cycle 6: N5
+===================================
+
+
+Overall schedule latency (unconstrained): 6 cycles
+
+========== ASAP / ALAP / MOBILITY ==========
+Node    Operation   ASAP    ALAP    Mobility  
+----------------------------------------------
+N1      DIV         1       1       0         
+N2      SUB         1       3       2         
+N3      MUL         4       4       0         
+N4      ADD         5       5       0         
+N5      SUB         6       6       0         
+==============================================
+
+Selected resource constraints:
+  MUL: 2
+  ADD: 2
+  SUB: 2
+  DIV: 1
+
+========== LIST SCHEDULE ==========
+Cycle 1: N1, N2
+Cycle 4: N3
+Cycle 5: N4
+Cycle 6: N5
+===================================
+
+========== OPERATION TIMES ==========
+N1: Cycle 1
+N2: Cycle 1
+N3: Cycle 4
+N4: Cycle 5
+N5: Cycle 6
+=====================================
+
+Constrained schedule latency: 6 cycles
+
+
+========== FUNCTIONAL UNIT BINDING ==========
+Cycle   Node    Operation   Functional Unit   
+----------------------------------------------
+1       N1      DIV         DIV1              
+1       N2      SUB         SUB1              
+4       N3      MUL         MUL1              
+5       N4      ADD         ADD1              
+6       N5      SUB         SUB1              
+==============================================
+
+Physical Functional Units:
+  ADD1: N4
+  DIV1: N1
+  MUL1: N3
+  SUB1: N2, N5
+=============================================
+
+
+========== REGISTER BINDING ==========
+Variable    Live Range     Register  
+-------------------------------------
+x2          [1, 4)        R1        
+x1          [3, 4)        R2        
+x3          [4, 5)        R1        
+=====================================
+
+Physical Registers:
+  R1: x2, x3
+  R2: x1
+=======================================
+
+
+========== DATAPATH ==========
+
+Inputs:
+  a, b, c, d
+
+Functional Units:
+  ADD1
+  DIV1
+  MUL1
+  SUB1
+
+Registers:
+  R1
+  R2
+
+Operations:
+Cycle   Node    Operation FU      Inputs              Destination 
+------------------------------------------------------------------
+1       N1      DIV       DIV1    a, b                R2          
+1       N2      SUB       SUB1    c, d                R1          
+4       N3      MUL       MUL1    x1, x2              R1          
+5       N4      ADD       ADD1    x3, a               OUTPUT      
+6       N5      SUB       SUB1    y, d                OUTPUT      
+==================================================================
+
+========== MUX / CONTROL SIGNALS ==========
+Cycle   Node    FU      Input A     Input B     Output    
+----------------------------------------------------------
+1       N1      DIV1    a           b           x1        
+1       N2      SUB1    c           d           x2        
+4       N3      MUL1    R2          R1          x3        
+5       N4      ADD1    R1          a           y         
+6       N5      SUB1    y           d           z         
+==========================================================
+
+========== GENERATED NETLIST ==========
+
+PRIMARY INPUTS:
+  INPUT a
+  INPUT b
+  INPUT c
+  INPUT d
+
+REGISTERS:
+  REGISTER R1
+  REGISTER R2
+
+FUNCTIONAL UNITS:
+  ADD1
+  DIV1
+  MUL1
+  SUB1
+
+MULTIPLEXERS:
+  ADD1_A_MUX: R1
+  ADD1_B_MUX: a
+  DIV1_A_MUX: a
+  DIV1_B_MUX: b
+  MUL1_A_MUX: R2
+  MUL1_B_MUX: R1
+  SUB1_A_MUX: c, y
+  SUB1_B_MUX: d
+
+OPERATIONS / CONNECTIONS:
+Cycle  Node   FU     A       B       DEST      
+---------------------------------------------------------
+1      N1     DIV1   a       b       R2        
+1      N2     SUB1   c       d       R1        
+4      N3     MUL1   R2      R1      R1        
+5      N4     ADD1   R1      a       OUTPUT    
+6      N5     SUB1   y       d       OUTPUT    
+
+OUTPUTS:
+  OUTPUT y
+  OUTPUT z
+=======================================
+
+
+========================================
+VERIFICATION (Python model)
+========================================
+  schedule / binding checks : OK
+  cycle-accurate simulation : OK (matches DFG golden model)
+
+========================================
+VERILOG GENERATED
+========================================
+RTL       : /mnt/c/Users/Lenovo/DieHard_ASSIGN_02/output/datapath.v
+Testbench : /mnt/c/Users/Lenovo/DieHard_ASSIGN_02/tb/tb_datapath.sv
